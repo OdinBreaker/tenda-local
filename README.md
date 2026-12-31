@@ -1,3 +1,5 @@
+<img src="icon.png" width="96" alt="Tenda Local icon">
+
 # Tenda Local
 
 A Home Assistant integration for Tenda mesh routers. It talks straight to the main router over your own network. No Tenda account, no cloud.
