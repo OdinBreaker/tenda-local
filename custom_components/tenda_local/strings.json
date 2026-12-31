@@ -1,0 +1,103 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to your Tenda mesh",
+        "description": "Use the same password as the router's own web page.",
+        "data": {
+          "host": "Main router address",
+          "password": "Router password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "The router refused the saved password",
+        "data": {
+          "password": "Router password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "The router refused that password. It locks after a few wrong tries, so check it first.",
+      "locked": "The router has locked its login for a while. Try again later.",
+      "cannot_connect": "The router didn't answer. Close its web page if it's open, then try again."
+    },
+    "abort": {
+      "already_configured": "This router is already set up.",
+      "reauth_successful": "Password updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Tenda Local",
+        "data": {
+          "allow_changes": "Allow changes (reservations and restarts)"
+        },
+        "data_description": {
+          "allow_changes": "Leave off to only read from the router."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "internet": {
+        "name": "Internet"
+      },
+      "online": {
+        "name": "Online"
+      }
+    },
+    "sensor": {
+      "devices": {
+        "name": "Devices"
+      },
+      "reservations": {
+        "name": "Reserved addresses"
+      },
+      "link": {
+        "name": "Link"
+      }
+    }
+  },
+  "services": {
+    "add_reservation": {
+      "name": "Reserve an address",
+      "description": "Always give a device the same address. If the device already has a reservation, it's changed.",
+      "fields": {
+        "mac": {
+          "name": "MAC address",
+          "description": "The device's MAC address."
+        },
+        "ip": {
+          "name": "Address",
+          "description": "The address to reserve."
+        },
+        "name": {
+          "name": "Name",
+          "description": "What to call it in the router's list."
+        }
+      }
+    },
+    "remove_reservation": {
+      "name": "Remove a reservation",
+      "description": "Let the router choose this device's address again.",
+      "fields": {
+        "mac": {
+          "name": "MAC address",
+          "description": "The device's MAC address."
+        }
+      }
+    },
+    "restart_router": {
+      "name": "Restart one router",
+      "description": "Restarts one router in the mesh. Devices on it drop off for a few minutes.",
+      "fields": {
+        "router": {
+          "name": "Router",
+          "description": "Its name in the Tenda app, or its serial number."
+        }
+      }
+    }
+  }
+}

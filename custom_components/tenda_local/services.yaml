@@ -1,0 +1,11 @@
+add_reservation:
+  fields:
+    mac: {required: true, example: "aa:bb:cc:dd:ee:ff", selector: {text: {}}}
+    ip: {required: true, example: "192.168.0.50", selector: {text: {}}}
+    name: {selector: {text: {}}}
+remove_reservation:
+  fields:
+    mac: {required: true, example: "aa:bb:cc:dd:ee:ff", selector: {text: {}}}
+restart_router:
+  fields:
+    router: {required: true, example: "Study", selector: {text: {}}}
