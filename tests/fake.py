@@ -17,18 +17,18 @@ def plain(text):
 
 def dev(name, mac, ip, sn, band="5G"):
     return {"hostname": name, "mac": mac, "ip": ip, "connectType": band, "deviceRate": "866", "upSpeed": "1.5",
-            "downSpeed": "20", "connectTime": "3600", "accessNode": {"sn": sn, "ip": "192.168.0.2" if sn == "S2" else "192.168.0.1", "mac": f"02:00:00:00:00:{sn[-1]}0"}}
+            "downSpeed": "20", "connectTime": "3600", "accessNode": {"sn": sn, "ip": "192.168.77.2" if sn == "S2" else "192.168.77.1", "mac": f"02:00:00:00:00:{sn[-1]}0"}}
 
 DATA = {
     "meshTopo": {"sn": "S1", "nodeName": "Hall", "nodeType": "controller", "connectStatus": "Connected", "connectType": "wire", "childNode": [
         {"sn": "S2", "nodeName": "Study", "nodeType": "agent", "connectStatus": "Connected", "connectType": "5G", "signal": "-55", "childNode": [
             {"sn": "S3", "nodeName": "Shed", "nodeType": "agent", "connectStatus": "Disconnected", "childNode": []}]}]},
     "deviceList": [{"sn": "S1", "nodeName": "Hall", "nodeType": "controller", "onlineList": [
-        dev("Phone", "AA:BB:CC:00:00:01", "192.168.0.50", "S1"), dev("Lamp", "aa:bb:cc:00:00:02", "192.168.0.51", "S2", "2.4G")],
-        "guestList": [dev("Visitor", "aa:bb:cc:00:00:03", "192.168.0.60", "S2")]}],
+        dev("Phone", "AA:BB:CC:00:00:01", "192.168.77.50", "S1"), dev("Lamp", "aa:bb:cc:00:00:02", "192.168.77.51", "S2", "2.4G")],
+        "guestList": [dev("Visitor", "aa:bb:cc:00:00:03", "192.168.77.60", "S2")]}],
     "wanStatus": {"connectStatus": "Connected", "wanIp": "203.0.113.5"},
-    "staticIPList": [{"hostname": "Screen", "ip": "192.168.0.70", "mac": "AA:BB:CC:00:00:09", "extra": "keep"}],
-    "lanCfg": {"lanIP": "192.168.0.1", "lanMask": "255.255.255.0"},
+    "staticIPList": [{"hostname": "Screen", "ip": "192.168.77.70", "mac": "AA:BB:CC:00:00:09", "extra": "keep"}],
+    "lanCfg": {"lanIP": "192.168.77.1", "lanMask": "255.255.255.0"},
 }
 
 class Fake:

@@ -22,7 +22,7 @@ class MeshEntity(CoordinatorEntity[TendaCoordinator]):
         self._attr_translation_key = key
         self._attr_unique_id = f"{entry.entry_id}_{key}"
         self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, entry.entry_id)}, name="Tenda mesh", manufacturer="Tenda"
+            identifiers={(DOMAIN, entry.entry_id)}, name="Whole network", manufacturer="Tenda"
         )
 
 
